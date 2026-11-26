@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Praktikum 2 - Data Science</title>
+<style>
+    @page { size: A4; margin: 20mm 15mm 20mm 15mm; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.5; color: #24292e; margin: 0; padding: 20px; background: #fff; }
+    .header-box { border-bottom: 3px double #0969da; padding-bottom: 15px; margin-bottom: 25px; text-align: center; }
+    .header-box h1 { margin: 0 0 8px 0; font-size: 20pt; color: #1f2328; }
+    .header-box h2 { margin: 0 0 6px 0; font-size: 13pt; font-weight: 600; color: #0969da; }
+    .header-box p { margin: 3px 0; font-size: 10.5pt; color: #57606a; }
+    .cell-container { margin-bottom: 18px; page-break-inside: avoid; }
+    .cell-label { font-size: 8.5pt; font-family: Consolas, monospace; color: #57606a; margin-bottom: 3px; font-weight: bold; }
+    pre.code-block { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 14px; font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; margin: 0 0 8px 0; color: #24292e; }
+    pre.output-block { background: #fafeff; border: 1px solid #e1e4e8; border-left: 4px solid #2da44e; border-radius: 4px; padding: 10px 14px; font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; margin: 0 0 15px 0; color: #1a1a1a; }
+    .markdown-block { margin-bottom: 10px; font-size: 10.5pt; }
+    .markdown-block h1 { font-size: 16pt; margin: 15px 0 10px 0; color: #1f2328; }
+    .markdown-block h2 { font-size: 13pt; margin: 15px 0 8px 0; color: #0969da; }
+    .markdown-block h3 { font-size: 11pt; margin: 10px 0 6px 0; color: #24292e; }
+    .markdown-block p { margin: 6px 0; }
+    .footer { margin-top: 40px; border-top: 1px solid #d0d7de; padding-top: 10px; font-size: 9pt; color: #57606a; text-align: center; }
+</style>
+</head>
+<body>
+<div class="header-box">
+    <h1>LAPORAN PRAKTIKUM DATA SCIENCE</h1>
+    <h2>PROGRAM STUDI S1 TEKNIK INFORMATIKA - FAKULTAS TEKNIK</h2>
+    <p><strong>UNIVERSITAS MUHAMMADIYAH CIREBON</strong></p>
+    <p>Praktikum 2 — Data Wrangling dan Preprocessing (Pertemuan 6)</p>
+</div>
+<div class="markdown-block"><h1>PRAKTIKUM 2: DATA WRANGLING (Pertemuan 6)</h1><p>**Mata Kuliah:** Data Science  </p><p>**Program Studi:** S1 Teknik Informatika  </p><p>**Universitas:** Muhammadiyah Cirebon  </p><p>**Tujuan:** Mahasiswa mampu membersihkan dan mentransformasi data mentah menjadi data siap analisis.</p><hr style='border: none; border-top: 1px solid #d0d7de; margin: 15px 0;'></div>
+<div class="markdown-block"><h2>1. Memuat Data dan Inspeksi Awal</h2><p>Memuat dataset `titanic.csv` dan melakukan inspeksi struktur data, tipe data, serta mengecek jumlah missing values pada setiap kolom.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [3]:</div>
+<pre class="code-block">import pandas as pd
+import numpy as np
+
+# Membaca dataset Titanic
+df = pd.read_csv(&#x27;titanic.csv&#x27;)
+
+print(&quot;--- 5 Baris Pertama Data Titanic (head) ---&quot;)
+print(df.head())
+</pre>
+<div class="cell-label">Out [3]:</div>
+<pre class="output-block">--- 5 Baris Pertama Data Titanic (head) ---
+   survived  pclass     sex   age  ... deck  embark_town alive  alone
+0         0       3    male  22.0  ...  NaN  Southampton    no  False
+1         1       1  female  38.0  ...    C    Cherbourg   yes  False
+2         1       3  female  26.0  ...  NaN  Southampton   yes   True
+3         1       1  female  35.0  ...    C  Southampton   yes  False
+4         0       3    male  35.0  ...  NaN  Southampton    no   True
+
+[5 rows x 15 columns]
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [4]:</div>
+<pre class="code-block">print(&quot;--- Informasi Struktur Data &amp; Tipe Data (info) ---&quot;)
+df.info()
+</pre>
+<div class="cell-label">Out [4]:</div>
+<pre class="output-block">--- Informasi Struktur Data &amp; Tipe Data (info) ---
+&lt;class &#x27;pandas.DataFrame&#x27;&gt;
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 15 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   survived     891 non-null    int64  
+ 1   pclass       891 non-null    int64  
+ 2   sex          891 non-null    str    
+ 3   age          714 non-null    float64
+ 4   sibsp        891 non-null    int64  
+ 5   parch        891 non-null    int64  
+ 6   fare         891 non-null    float64
+ 7   embarked     889 non-null    str    
+ 8   class        891 non-null    str    
+ 9   who          891 non-null    str    
+ 10  adult_male   891 non-null    bool   
+ 11  deck         203 non-null    str    
+ 12  embark_town  889 non-null    str    
+ 13  alive        891 non-null    str    
+ 14  alone        891 non-null    bool   
+dtypes: bool(2), float64(2), int64(4), str(7)
+memory usage: 92.4 KB
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [5]:</div>
+<pre class="code-block">print(&quot;--- Jumlah Missing Values per Kolom ---&quot;)
+print(df.isnull().sum())
+</pre>
+<div class="cell-label">Out [5]:</div>
+<pre class="output-block">--- Jumlah Missing Values per Kolom ---
+survived         0
+pclass           0
+sex              0
+age            177
+sibsp            0
+parch            0
+fare             0
+embarked         2
+class            0
+who              0
+adult_male       0
+deck           688
+embark_town      2
+alive            0
+alone            0
+dtype: int64
+</pre>
+</div>
+<div class="markdown-block"><h2>2. Menangani Missing Values</h2><p>- Menghapus kolom `deck` karena proporsi nilai kosong (missing) terlalu tinggi (&gt;77%).</p><p>- Mengisi nilai kosong (imputasi) pada kolom `age` menggunakan nilai **median**.</p><p>- Mengisi nilai kosong pada kolom `embarked` menggunakan nilai **modus** (kategori paling sering muncul).</p></div>
+<div class="cell-container">
+<div class="cell-label">In [7]:</div>
+<pre class="code-block"># 1. Drop kolom dengan banyak missing value (deck)
+df = df.drop(columns=[&#x27;deck&#x27;])
+
+# 2. Imputasi kolom age dengan nilai median
+median_age = df[&#x27;age&#x27;].median()
+df[&#x27;age&#x27;] = df[&#x27;age&#x27;].fillna(median_age)
+print(f&quot;Nilai median usia yang digunakan untuk imputasi: {median_age}&quot;)
+
+# 3. Imputasi kolom embarked dengan nilai modus
+mode_embarked = df[&#x27;embarked&#x27;].mode()[0]
+df[&#x27;embarked&#x27;] = df[&#x27;embarked&#x27;].fillna(mode_embarked)
+print(f&quot;Nilai modus embarked yang digunakan untuk imputasi: {mode_embarked}&quot;)
+
+# 4. Verifikasi ulang missing values
+print(&quot;\n--- Cek Ulang Missing Values Setelah Penanganan ---&quot;)
+print(df.isnull().sum())
+</pre>
+<div class="cell-label">Out [7]:</div>
+<pre class="output-block">Nilai median usia yang digunakan untuk imputasi: 28.0
+Nilai modus embarked yang digunakan untuk imputasi: S
+
+--- Cek Ulang Missing Values Setelah Penanganan ---
+survived       0
+pclass         0
+sex            0
+age            0
+sibsp          0
+parch          0
+fare           0
+embarked       0
+class          0
+who            0
+adult_male     0
+embark_town    2
+alive          0
+alone          0
+dtype: int64
+</pre>
+</div>
+<div class="markdown-block"><h2>3. Mendeteksi dan Menangani Outlier</h2><p>Mendeteksi data pencilan (outlier) pada fitur tarif (`fare`) menggunakan metode **Interquartile Range (IQR)**, kemudian menangani nilai ekstrem tersebut dengan teknik **Capping** (mengganti nilai di luar batas ke nilai ambang batas).</p></div>
+<div class="cell-container">
+<div class="cell-label">In [9]:</div>
+<pre class="code-block"># Menghitung kuartil Q1, Q3, dan IQR
+Q1 = df[&#x27;fare&#x27;].quantile(0.25)
+Q3 = df[&#x27;fare&#x27;].quantile(0.75)
+IQR = Q3 - Q1
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+print(f&quot;Kuartil 1 (Q1)     : {Q1:.4f}&quot;)
+print(f&quot;Kuartil 3 (Q3)     : {Q3:.4f}&quot;)
+print(f&quot;Nilai IQR          : {IQR:.4f}&quot;)
+print(f&quot;Batas Bawah (Lower): {lower_bound:.4f}&quot;)
+print(f&quot;Batas Atas (Upper) : {upper_bound:.4f}&quot;)
+
+# Menghitung jumlah outlier sebelum capping
+outlier_count = ((df[&#x27;fare&#x27;] &lt; lower_bound) | (df[&#x27;fare&#x27;] &gt; upper_bound)).sum()
+print(f&quot;Jumlah outlier pada kolom &#x27;fare&#x27;: {outlier_count} baris&quot;)
+
+# Capping outlier: membatasi nilai fare dalam rentang [lower_bound, upper_bound]
+df[&#x27;fare&#x27;] = np.where(df[&#x27;fare&#x27;] &gt; upper_bound, upper_bound, df[&#x27;fare&#x27;])
+df[&#x27;fare&#x27;] = np.where(df[&#x27;fare&#x27;] &lt; lower_bound, lower_bound, df[&#x27;fare&#x27;])
+
+print(f&quot;Nilai minimum fare setelah capping : {df[&#x27;fare&#x27;].min():.4f}&quot;)
+print(f&quot;Nilai maksimum fare setelah capping : {df[&#x27;fare&#x27;].max():.4f}&quot;)
+</pre>
+<div class="cell-label">Out [9]:</div>
+<pre class="output-block">Kuartil 1 (Q1)     : 7.9104
+Kuartil 3 (Q3)     : 31.0000
+Nilai IQR          : 23.0896
+Batas Bawah (Lower): -26.7240
+Batas Atas (Upper) : 65.6344
+Jumlah outlier pada kolom &#x27;fare&#x27;: 116 baris
+Nilai minimum fare setelah capping : 0.0000
+Nilai maksimum fare setelah capping : 65.6344
+</pre>
+</div>
+<div class="markdown-block"><h2>4. Transformasi Data</h2><p>- **One-Hot Encoding**: Mengubah fitur kategorikal (`sex` dan `embarked`) menjadi representasi biner angka (`drop_first=True` untuk menghindari multikolinearitas).</p><p>- **Standarisasi Fitur Numerik**: Mengubah skala fitur kontinu (`age` dan `fare`) menggunakan `StandardScaler` sehingga memiliki rata-rata (mean) = 0 dan variansi = 1 (Z-score).</p></div>
+<div class="cell-container">
+<div class="cell-label">In [11]:</div>
+<pre class="code-block"># Encoding kategorikal dengan One-Hot Encoding
+df = pd.get_dummies(df, columns=[&#x27;sex&#x27;, &#x27;embarked&#x27;], drop_first=True)
+
+# Standarisasi fitur numerik menggunakan StandardScaler
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+df[[&#x27;age&#x27;, &#x27;fare&#x27;]] = scaler.fit_transform(df[[&#x27;age&#x27;, &#x27;fare&#x27;]])
+
+print(&quot;--- 5 Baris Pertama Data Setelah Transformasi ---&quot;)
+print(df.head())
+</pre>
+<div class="cell-label">Out [11]:</div>
+<pre class="output-block">--- 5 Baris Pertama Data Setelah Transformasi ---
+   survived  pclass       age  ...  sex_male  embarked_Q  embarked_S
+0         0       3 -0.565736  ...      True       False        True
+1         1       1  0.663861  ...     False       False       False
+2         1       3 -0.258337  ...     False       False        True
+3         1       1  0.433312  ...     False       False        True
+4         0       3  0.433312  ...      True       False        True
+
+[5 rows x 15 columns]
+</pre>
+</div>
+<div class="markdown-block"><h2>5. Menyimpan Data Bersih</h2><p>Menyimpan dataset yang telah melalui tahap wrangling ke dalam file CSV baru: `titanic_clean.csv`.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [13]:</div>
+<pre class="code-block"># Menyimpan dataset bersih
+df.to_csv(&#x27;titanic_clean.csv&#x27;, index=False)
+print(&quot;Dataset bersih berhasil disimpan ke &#x27;titanic_clean.csv&#x27;.&quot;)
+print(&quot;Dimensi dataset bersih:&quot;, df.shape)
+</pre>
+<div class="cell-label">Out [13]:</div>
+<pre class="output-block">Dataset bersih berhasil disimpan ke &#x27;titanic_clean.csv&#x27;.
+Dimensi dataset bersih: (891, 15)
+</pre>
+</div>
+<div class="markdown-block"><hr style='border: none; border-top: 1px solid #d0d7de; margin: 15px 0;'><h2>6. Pertanyaan dan Tugas (Modul Praktikum 2)</h2><h3>Tugas 1: Berapa persen missing values pada kolom age sebelum imputasi?</h3></div>
+<div class="cell-container">
+<div class="cell-label">In [15]:</div>
+<pre class="code-block"># Membaca data awal untuk verifikasi data mentah
+df_raw = pd.read_csv(&#x27;titanic.csv&#x27;)
+total_rows = len(df_raw)
+missing_age_count = df_raw[&#x27;age&#x27;].isnull().sum()
+pct_missing_age = (missing_age_count / total_rows) * 100
+
+print(f&quot;Total baris data penumpang          : {total_rows}&quot;)
+print(f&quot;Jumlah missing values pada kolom &#x27;age&#x27;: {missing_age_count}&quot;)
+print(f&quot;Persentase missing values kolom &#x27;age&#x27; : {pct_missing_age:.2f}%&quot;)
+print(f&quot;Kesimpulan: Sekitar {pct_missing_age:.2f}% data usia tidak terdata sebelum dilakukan imputasi.&quot;)
+</pre>
+<div class="cell-label">Out [15]:</div>
+<pre class="output-block">Total baris data penumpang          : 891
+Jumlah missing values pada kolom &#x27;age&#x27;: 177
+Persentase missing values kolom &#x27;age&#x27; : 19.87%
+Kesimpulan: Sekitar 19.87% data usia tidak terdata sebelum dilakukan imputasi.
+</pre>
+</div>
+<div class="markdown-block"><h3>Tugas 2: Lakukan normalisasi Min-Max pada kolom fare sebagai alternatif standarisasi</h3><p>Rumus Min-Max Normalization:  </p><p>$$x&#x27; = \frac{x - x_{min}}{x_{max} - x_{min}}$$</p><p>Mentransformasi data ke dalam rentang [0, 1].</p></div>
+<div class="cell-container">
+<div class="cell-label">In [17]:</div>
+<pre class="code-block">from sklearn.preprocessing import MinMaxScaler
+
+min_max_scaler = MinMaxScaler()
+df_raw_capped = df_raw.copy()
+Q1_f = df_raw_capped[&#x27;fare&#x27;].quantile(0.25)
+Q3_f = df_raw_capped[&#x27;fare&#x27;].quantile(0.75)
+upper_f = Q3_f + 1.5 * (Q3_f - Q1_f)
+lower_f = max(0, Q1_f - 1.5 * (Q3_f - Q1_f))
+df_raw_capped[&#x27;fare&#x27;] = np.where(df_raw_capped[&#x27;fare&#x27;] &gt; upper_f, upper_f, df_raw_capped[&#x27;fare&#x27;])
+
+fare_minmax = min_max_scaler.fit_transform(df_raw_capped[[&#x27;fare&#x27;]])
+
+print(&quot;Hasil Normalisasi Min-Max pada kolom &#x27;fare&#x27; (rentang [0, 1]):&quot;)
+print(&quot;Nilai minimum hasil Min-Max :&quot;, fare_minmax.min())
+print(&quot;Nilai maksimum hasil Min-Max :&quot;, fare_minmax.max())
+print(&quot;Rata-rata hasil Min-Max      :&quot;, fare_minmax.mean())
+print(&quot;\nContoh 5 nilai pertama hasil Min-Max:&quot;)
+print(fare_minmax[:5].flatten())
+</pre>
+<div class="cell-label">Out [17]:</div>
+<pre class="output-block">Hasil Normalisasi Min-Max pada kolom &#x27;fare&#x27; (rentang [0, 1]):
+Nilai minimum hasil Min-Max : 0.0
+Nilai maksimum hasil Min-Max : 1.0
+Rata-rata hasil Min-Max      : 0.3663751532089884
+
+Contoh 5 nilai pertama hasil Min-Max:
+[0.11046037 1.         0.12074461 0.80902697 0.1226491 ]
+</pre>
+</div>
+<div class="markdown-block"><h3>Tugas 3: Simpan dataset yang sudah bersih dan jelaskan perubahan yang dilakukan</h3></div>
+<div class="cell-container">
+<div class="cell-label">In [19]:</div>
+<pre class="code-block">print(&quot;=== RANGKUMAN PERUBAHAN DATA WRANGLING PADA TITANIC ===&quot;)
+print(&quot;1. Pembersihan Kolom (Drop Column):&quot;)
+print(&quot;   - Kolom &#x27;deck&#x27; dihapus karena 688 dari 891 baris (77.22%) bernilai null/hilang.&quot;)
+print(&quot;\n2. Imputasi Missing Values:&quot;)
+print(&quot;   - Kolom &#x27;age&#x27;: 177 missing values diisi dengan nilai median (28.0 tahun).&quot;)
+print(&quot;   - Kolom &#x27;embarked&#x27;: 2 missing values diisi dengan nilai modus (&#x27;S&#x27;).&quot;)
+print(&quot;\n3. Penanganan Outlier (IQR Capping):&quot;)
+print(&quot;   - Kolom &#x27;fare&#x27;: Terdapat outlier bernilai sangat tinggi (maksimal 512.33).&quot;)
+print(&quot;   - Nilai tarif dibatasi (capped) pada batas atas IQR sebesar 65.6344.&quot;)
+print(&quot;\n4. Transformasi Data:&quot;)
+print(&quot;   - One-Hot Encoding: Kolom kategorikal &#x27;sex&#x27; diubah menjadi &#x27;sex_male&#x27;,&quot;)
+print(&quot;     dan kolom &#x27;embarked&#x27; diubah menjadi &#x27;embarked_Q&#x27; dan &#x27;embarked_S&#x27;.&quot;)
+print(&quot;   - Standarisasi Fitur: Kolom &#x27;age&#x27; dan &#x27;fare&#x27; diskalakan dengan StandardScaler (mean=0, std=1).&quot;)
+print(&quot;\n5. File Tersimpan:&quot;)
+print(&quot;   - Dataset final disimpan dalam file &#x27;titanic_clean.csv&#x27; siap untuk tahap EDA dan pemodelan.&quot;)
+</pre>
+<div class="cell-label">Out [19]:</div>
+<pre class="output-block">=== RANGKUMAN PERUBAHAN DATA WRANGLING PADA TITANIC ===
+1. Pembersihan Kolom (Drop Column):
+   - Kolom &#x27;deck&#x27; dihapus karena 688 dari 891 baris (77.22%) bernilai null/hilang.
+
+2. Imputasi Missing Values:
+   - Kolom &#x27;age&#x27;: 177 missing values diisi dengan nilai median (28.0 tahun).
+   - Kolom &#x27;embarked&#x27;: 2 missing values diisi dengan nilai modus (&#x27;S&#x27;).
+
+3. Penanganan Outlier (IQR Capping):
+   - Kolom &#x27;fare&#x27;: Terdapat outlier bernilai sangat tinggi (maksimal 512.33).
+   - Nilai tarif dibatasi (capped) pada batas atas IQR sebesar 65.6344.
+
+4. Transformasi Data:
+   - One-Hot Encoding: Kolom kategorikal &#x27;sex&#x27; diubah menjadi &#x27;sex_male&#x27;,
+     dan kolom &#x27;embarked&#x27; diubah menjadi &#x27;embarked_Q&#x27; dan &#x27;embarked_S&#x27;.
+   - Standarisasi Fitur: Kolom &#x27;age&#x27; dan &#x27;fare&#x27; diskalakan dengan StandardScaler (mean=0, std=1).
+
+5. File Tersimpan:
+   - Dataset final disimpan dalam file &#x27;titanic_clean.csv&#x27; siap untuk tahap EDA dan pemodelan.
+</pre>
+</div>
+
+<div class="footer">
+    Dicetak otomatis dari Jupyter Notebook Praktikum 2 — Data Science &copy; Universitas Muhammadiyah Cirebon
+</div>
+</body>
+</html>

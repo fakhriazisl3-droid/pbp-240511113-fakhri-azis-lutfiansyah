@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Praktikum 1 - Data Science</title>
+<style>
+    @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.5;
+        color: #24292e;
+        margin: 0;
+        padding: 20px;
+        background: #fff;
+    }
+    .header-box {
+        border-bottom: 3px double #0969da;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+    .header-box h1 {
+        margin: 0 0 8px 0;
+        font-size: 20pt;
+        color: #1f2328;
+    }
+    .header-box h2 {
+        margin: 0 0 6px 0;
+        font-size: 13pt;
+        font-weight: 600;
+        color: #0969da;
+    }
+    .header-box p {
+        margin: 3px 0;
+        font-size: 10.5pt;
+        color: #57606a;
+    }
+    .section-title {
+        color: #0969da;
+        border-bottom: 1.5px solid #d0d7de;
+        padding-bottom: 5px;
+        margin-top: 25px;
+        margin-bottom: 12px;
+        font-size: 14pt;
+        page-break-after: avoid;
+    }
+    .cell-container {
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+    }
+    .cell-label {
+        font-size: 8.5pt;
+        font-family: Consolas, monospace;
+        color: #57606a;
+        margin-bottom: 3px;
+        font-weight: bold;
+    }
+    pre.code-block {
+        background: #f6f8fa;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 9.5pt;
+        white-space: pre-wrap;
+        word-break: break-all;
+        margin: 0 0 8px 0;
+        color: #24292e;
+    }
+    pre.output-block {
+        background: #fdfdfd;
+        border-left: 4px solid #0969da;
+        border: 1px solid #e1e4e8;
+        border-left: 4px solid #2da44e;
+        border-radius: 4px;
+        padding: 10px 14px;
+        font-family: Consolas, monospace;
+        font-size: 9pt;
+        white-space: pre-wrap;
+        word-break: break-all;
+        margin: 0 0 15px 0;
+        color: #1a1a1a;
+    }
+    .markdown-block {
+        margin-bottom: 10px;
+        font-size: 10.5pt;
+    }
+    .markdown-block h1 { font-size: 16pt; margin: 15px 0 10px 0; color: #1f2328; }
+    .markdown-block h2 { font-size: 13pt; margin: 15px 0 8px 0; color: #0969da; }
+    .markdown-block h3 { font-size: 11pt; margin: 10px 0 6px 0; color: #24292e; }
+    .markdown-block p { margin: 6px 0; }
+    .footer {
+        margin-top: 40px;
+        border-top: 1px solid #d0d7de;
+        padding-top: 10px;
+        font-size: 9pt;
+        color: #57606a;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+    <h1>LAPORAN PRAKTIKUM DATA SCIENCE</h1>
+    <h2>PROGRAM STUDI S1 TEKNIK INFORMATIKA - FAKULTAS TEKNIK</h2>
+    <p><strong>UNIVERSITAS MUHAMMADIYAH CIREBON</strong></p>
+    <p>Praktikum 1 — Pengantar Python (Pertemuan 5)</p>
+</div>
+<div class="markdown-block"><h1>PRAKTIKUM 1: PENGANTAR PYTHON (Pertemuan 5)</h1><p>**Mata Kuliah:** Data Science  </p><p>**Program Studi:** S1 Teknik Informatika  </p><p>**Universitas:** Muhammadiyah Cirebon  </p><p>**Tujuan:** Menyiapkan lingkungan Python dan menggunakan NumPy serta Pandas untuk manipulasi data dasar.</p><hr style='border: none; border-top: 1px solid #d0d7de; margin: 15px 0;'></div>
+<div class="markdown-block"><h2>1. Instalasi dan Verifikasi</h2><p>Memverifikasi versi Python (minimal 3.10+), NumPy, dan Pandas di Jupyter Notebook.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [3]:</div>
+<pre class="code-block">import sys
+print(&quot;Python version:&quot;, sys.version)
+
+import numpy as np
+import pandas as pd
+print(&quot;NumPy version :&quot;, np.__version__)
+print(&quot;Pandas version:&quot;, pd.__version__)
+</pre>
+<div class="cell-label">Out [3]:</div>
+<pre class="output-block">Python version: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+NumPy version : 2.5.5
+Pandas version: 3.1.1
+</pre>
+</div>
+<div class="markdown-block"><h2>2. NumPy Dasar</h2><p>Membuat array 1D, menghitung ukuran pemusatan dan penyebaran (mean dan std), membuat matriks 2D, serta melakukan transpose matriks.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [5]:</div>
+<pre class="code-block"># Membuat array 1D
+arr = np.array([1, 2, 3, 4, 5])
+print(&quot;Array :&quot;, arr)
+print(&quot;Mean  :&quot;, np.mean(arr))
+print(&quot;Std   :&quot;, np.std(arr))
+</pre>
+<div class="cell-label">Out [5]:</div>
+<pre class="output-block">Array : [1 2 3 4 5]
+Mean  : 3.0
+Std   : 1.4142135623730951
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [6]:</div>
+<pre class="code-block"># Operasi matriks
+mat = np.array([[1, 2], [3, 4]])
+print(&quot;Matriks:\n&quot;, mat)
+print(&quot;\nTranspose:\n&quot;, mat.T)
+</pre>
+<div class="cell-label">Out [6]:</div>
+<pre class="output-block">Matriks:
+ [[1 2]
+ [3 4]]
+
+Transpose:
+ [[1 3]
+ [2 4]]
+</pre>
+</div>
+<div class="markdown-block"><h2>3. Pandas Dasar</h2><p>Membaca dataset `iris.csv`, melakukan inspeksi data (`head()`, `info()`, `describe()`), seleksi kolom, dan filtering spesies `setosa`.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [8]:</div>
+<pre class="code-block"># Membaca dataset
+df = pd.read_csv(&#x27;iris.csv&#x27;)
+
+# Menampilkan 5 baris pertama
+print(&quot;--- 5 Baris Pertama (head) ---&quot;)
+print(df.head())
+</pre>
+<div class="cell-label">Out [8]:</div>
+<pre class="output-block">--- 5 Baris Pertama (head) ---
+   Id  SepalLengthCm  SepalWidthCm  PetalLengthCm  PetalWidthCm      Species
+0   1            5.1           3.5            1.4           0.2  Iris-setosa
+1   2            4.9           3.0            1.4           0.2  Iris-setosa
+2   3            4.7           3.2            1.3           0.2  Iris-setosa
+3   4            4.6           3.1            1.5           0.2  Iris-setosa
+4   5            5.0           3.6            1.4           0.2  Iris-setosa
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [9]:</div>
+<pre class="code-block"># Informasi tipe data dan nilai non-null
+print(&quot;--- Informasi DataFrame (info) ---&quot;)
+df.info()
+</pre>
+<div class="cell-label">Out [9]:</div>
+<pre class="output-block">--- Informasi DataFrame (info) ---
+&lt;class &#x27;pandas.DataFrame&#x27;&gt;
+RangeIndex: 150 entries, 0 to 149
+Data columns (total 6 columns):
+ #   Column         Non-Null Count  Dtype  
+---  ------         --------------  -----  
+ 0   Id             150 non-null    int64  
+ 1   SepalLengthCm  150 non-null    float64
+ 2   SepalWidthCm   150 non-null    float64
+ 3   PetalLengthCm  150 non-null    float64
+ 4   PetalWidthCm   150 non-null    float64
+ 5   Species        150 non-null    str    
+dtypes: float64(4), int64(1), str(1)
+memory usage: 7.2 KB
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [10]:</div>
+<pre class="code-block"># Ringkasan statistik deskriptif
+print(&quot;--- Statistik Deskriptif (describe) ---&quot;)
+print(df.describe())
+</pre>
+<div class="cell-label">Out [10]:</div>
+<pre class="output-block">--- Statistik Deskriptif (describe) ---
+               Id  SepalLengthCm  SepalWidthCm  PetalLengthCm  PetalWidthCm
+count  150.000000     150.000000    150.000000     150.000000    150.000000
+mean    75.500000       5.843333      3.057333       3.758000      1.199333
+std     43.445368       0.828066      0.435866       1.765298      0.762238
+min      1.000000       4.300000      2.000000       1.000000      0.100000
+25%     38.250000       5.100000      2.800000       1.600000      0.300000
+50%     75.500000       5.800000      3.000000       4.350000      1.300000
+75%    112.750000       6.400000      3.300000       5.100000      1.800000
+max    150.000000       7.900000      4.400000       6.900000      2.500000
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [11]:</div>
+<pre class="code-block"># Seleksi kolom
+col_sepal_length = &#x27;SepalLengthCm&#x27; if &#x27;SepalLengthCm&#x27; in df.columns else &#x27;sepal_length&#x27;
+print(f&quot;--- Seleksi Kolom &#x27;{col_sepal_length}&#x27; ---&quot;)
+print(df[col_sepal_length].head())
+</pre>
+<div class="cell-label">Out [11]:</div>
+<pre class="output-block">--- Seleksi Kolom &#x27;SepalLengthCm&#x27; ---
+0    5.1
+1    4.9
+2    4.7
+3    4.6
+4    5.0
+Name: SepalLengthCm, dtype: float64
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [12]:</div>
+<pre class="code-block"># Filtering spesies setosa
+col_species = &#x27;Species&#x27; if &#x27;Species&#x27; in df.columns else &#x27;species&#x27;
+filter_setosa = df[col_species].str.endswith(&#x27;setosa&#x27;)
+print(&quot;--- Filtering Spesies Setosa ---&quot;)
+print(df[filter_setosa].head())
+</pre>
+<div class="cell-label">Out [12]:</div>
+<pre class="output-block">--- Filtering Spesies Setosa ---
+   Id  SepalLengthCm  SepalWidthCm  PetalLengthCm  PetalWidthCm      Species
+0   1            5.1           3.5            1.4           0.2  Iris-setosa
+1   2            4.9           3.0            1.4           0.2  Iris-setosa
+2   3            4.7           3.2            1.3           0.2  Iris-setosa
+3   4            4.6           3.1            1.5           0.2  Iris-setosa
+4   5            5.0           3.6            1.4           0.2  Iris-setosa
+</pre>
+</div>
+<div class="markdown-block"><h2>4. Menyimpan Hasil</h2><p>Menyimpan subset data spesies setosa ke dalam file CSV baru (`setosa_subset.csv`).</p></div>
+<div class="cell-container">
+<div class="cell-label">In [14]:</div>
+<pre class="code-block"># Simpan subset ke CSV baru
+if &#x27;filter_setosa&#x27; not in globals():
+    col_species = &#x27;Species&#x27; if &#x27;Species&#x27; in df.columns else &#x27;species&#x27;
+    filter_setosa = df[col_species].str.endswith(&#x27;setosa&#x27;)
+
+subset = df[filter_setosa]
+subset.to_csv(&#x27;setosa_subset.csv&#x27;, index=False)
+print(&quot;Subset berhasil disimpan ke &#x27;setosa_subset.csv&#x27;.&quot;)
+print(&quot;Total baris tersimpan:&quot;, len(subset))
+</pre>
+<div class="cell-label">Out [14]:</div>
+<pre class="output-block">Subset berhasil disimpan ke &#x27;setosa_subset.csv&#x27;.
+Total baris tersimpan: 50
+</pre>
+</div>
+<div class="markdown-block"><h2>5. Pertanyaan dan Tugas (Modul Praktikum 1)</h2><h3>Tugas 1: Hitung rata-rata `sepal_width` untuk setiap spesies</h3></div>
+<div class="cell-container">
+<div class="cell-label">In [16]:</div>
+<pre class="code-block"># Menghitung rata-rata sepal_width tiap spesies
+col_species = &#x27;Species&#x27; if &#x27;Species&#x27; in df.columns else &#x27;species&#x27;
+col_sepal_width = &#x27;SepalWidthCm&#x27; if &#x27;SepalWidthCm&#x27; in df.columns else &#x27;sepal_width&#x27;
+
+avg_sepal_width = df.groupby(col_species)[col_sepal_width].mean()
+print(f&quot;Rata-rata {col_sepal_width} per spesies:&quot;)
+print(avg_sepal_width)
+</pre>
+<div class="cell-label">Out [16]:</div>
+<pre class="output-block">Rata-rata SepalWidthCm per spesies:
+Species
+Iris-setosa        3.428
+Iris-versicolor    2.770
+Iris-virginica     2.974
+Name: SepalWidthCm, dtype: float64
+</pre>
+</div>
+<div class="markdown-block"><h3>Tugas 2: Filter data dengan `petal_length &gt; 5` dan simpan ke file baru</h3></div>
+<div class="cell-container">
+<div class="cell-label">In [18]:</div>
+<pre class="code-block"># Filter data dengan petal_length &gt; 5
+col_petal_length = &#x27;PetalLengthCm&#x27; if &#x27;PetalLengthCm&#x27; in df.columns else &#x27;petal_length&#x27;
+df_petal_gt_5 = df[df[col_petal_length] &gt; 5.0]
+
+print(f&quot;Jumlah baris dengan {col_petal_length} &gt; 5.0:&quot;, len(df_petal_gt_5))
+print(df_petal_gt_5.head())
+
+# Simpan ke file baru
+df_petal_gt_5.to_csv(&#x27;petal_length_gt_5.csv&#x27;, index=False)
+print(&quot;\nData berhasil disimpan ke &#x27;petal_length_gt_5.csv&#x27;.&quot;)
+</pre>
+<div class="cell-label">Out [18]:</div>
+<pre class="output-block">Jumlah baris dengan PetalLengthCm &gt; 5.0: 42
+      Id  SepalLengthCm  ...  PetalWidthCm          Species
+83    84            6.0  ...           1.6  Iris-versicolor
+100  101            6.3  ...           2.5   Iris-virginica
+101  102            5.8  ...           1.9   Iris-virginica
+102  103            7.1  ...           2.1   Iris-virginica
+103  104            6.3  ...           1.8   Iris-virginica
+
+[5 rows x 6 columns]
+
+Data berhasil disimpan ke &#x27;petal_length_gt_5.csv&#x27;.
+</pre>
+</div>
+<div class="markdown-block"><h3>Tugas 3: Array NumPy 10 angka acak dari distribusi normal, lalu hitung mean dan std</h3></div>
+<div class="cell-container">
+<div class="cell-label">In [20]:</div>
+<pre class="code-block"># Membuat array 10 angka acak dari distribusi normal standar (mean=0, std=1)
+np.random.seed(42)  # Seed untuk reproduktibilitas hasil
+random_normal = np.random.normal(loc=0.0, scale=1.0, size=10)
+
+print(&quot;Array 10 angka acak (distribusi normal):\n&quot;, random_normal)
+print(&quot;Mean    :&quot;, np.mean(random_normal))
+print(&quot;Std Dev :&quot;, np.std(random_normal))
+</pre>
+<div class="cell-label">Out [20]:</div>
+<pre class="output-block">Array 10 angka acak (distribusi normal):
+ [ 0.49671415 -0.1382643   0.64768854  1.52302986 -0.23415337 -0.23413696
+  1.57921282  0.76743473 -0.46947439  0.54256004]
+Mean    : 0.44806111169875623
+Std Dev : 0.6859059302944951
+</pre>
+</div>
+<div class="markdown-block"><hr style='border: none; border-top: 1px solid #d0d7de; margin: 15px 0;'><h2>6. Latihan Mandiri / Berpasangan</h2><h3>Latihan A — NumPy</h3><p>1. Ekstrak hanya kolom `PetalLengthCm` dan `PetalWidthCm` menjadi array NumPy.</p><p>2. Hitung korelasi sederhana antara kedua kolom tersebut menggunakan `np.corrcoef`.</p><p>3. Temukan indeks baris dengan `PetalLengthCm` tertinggi menggunakan `np.argmax`.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [22]:</div>
+<pre class="code-block"># 1. Ekstrak kolom PetalLengthCm dan PetalWidthCm menjadi array NumPy
+petal_features = df[[&#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;]].values
+print(&quot;Tipe data  :&quot;, type(petal_features))
+print(&quot;Bentuk (shape):&quot;, petal_features.shape)
+print(&quot;5 baris pertama array:\n&quot;, petal_features[:5])
+</pre>
+<div class="cell-label">Out [22]:</div>
+<pre class="output-block">Tipe data  : &lt;class &#x27;numpy.ndarray&#x27;&gt;
+Bentuk (shape): (150, 2)
+5 baris pertama array:
+ [[1.4 0.2]
+ [1.4 0.2]
+ [1.3 0.2]
+ [1.5 0.2]
+ [1.4 0.2]]
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [23]:</div>
+<pre class="code-block"># 2. Hitung korelasi sederhana menggunakan np.corrcoef
+if &#x27;petal_features&#x27; not in globals():
+    petal_features = df[[&#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;]].values
+
+korelasi_matriks = np.corrcoef(petal_features[:, 0], petal_features[:, 1])
+nilai_korelasi = korelasi_matriks[0, 1]
+
+print(&quot;Matriks Korelasi:\n&quot;, korelasi_matriks)
+print(f&quot;\nNilai Korelasi Pearson antara PetalLengthCm dan PetalWidthCm: {nilai_korelasi:.4f}&quot;)
+print(&quot;Interpretasi: Terdapat korelasi positif yang sangat kuat mendekati 1 antara panjang dan lebar kelopak.&quot;)
+</pre>
+<div class="cell-label">Out [23]:</div>
+<pre class="output-block">Matriks Korelasi:
+ [[1.         0.96286543]
+ [0.96286543 1.        ]]
+
+Nilai Korelasi Pearson antara PetalLengthCm dan PetalWidthCm: 0.9629
+Interpretasi: Terdapat korelasi positif yang sangat kuat mendekati 1 antara panjang dan lebar kelopak.
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [24]:</div>
+<pre class="code-block"># 3. Temukan indeks baris dengan PetalLengthCm tertinggi menggunakan np.argmax
+if &#x27;petal_features&#x27; not in globals():
+    petal_features = df[[&#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;]].values
+
+idx_max_petal_length = np.argmax(petal_features[:, 0])
+nilai_max = petal_features[idx_max_petal_length, 0]
+
+print(f&quot;Indeks baris dengan PetalLengthCm tertinggi : {idx_max_petal_length}&quot;)
+print(f&quot;Nilai PetalLengthCm tertinggi              : {nilai_max} cm&quot;)
+print(&quot;\nDetail data baris tersebut pada DataFrame:&quot;)
+print(df.iloc[[idx_max_petal_length]])
+</pre>
+<div class="cell-label">Out [24]:</div>
+<pre class="output-block">Indeks baris dengan PetalLengthCm tertinggi : 118
+Nilai PetalLengthCm tertinggi              : 6.9 cm
+
+Detail data baris tersebut pada DataFrame:
+      Id  SepalLengthCm  ...  PetalWidthCm         Species
+118  119            7.7  ...           2.3  Iris-virginica
+
+[1 rows x 6 columns]
+</pre>
+</div>
+<div class="markdown-block"><h3>Latihan B — Pandas</h3><p>1. Tampilkan hanya baris dengan `Species == &quot;Iris-versicolor&quot;` dan `PetalLengthCm &gt; 4.5`.</p><p>2. Buat kolom baru `TotalLength` yang merupakan jumlah dari keempat fitur numerik.</p><p>3. Hitung rata-rata `TotalLength` per spesies menggunakan `groupby`.</p><p>4. Urutkan DataFrame berdasarkan `PetalWidthCm` secara menurun, lalu tampilkan 5 baris teratas.</p></div>
+<div class="cell-container">
+<div class="cell-label">In [26]:</div>
+<pre class="code-block"># 1. Tampilkan hanya baris dengan Species == &#x27;Iris-versicolor&#x27; dan PetalLengthCm &gt; 4.5
+if &#x27;df&#x27; not in globals():
+    df = pd.read_csv(&#x27;iris.csv&#x27;)
+
+filter_versicolor_long = df[(df[&#x27;Species&#x27;] == &#x27;Iris-versicolor&#x27;) &amp; (df[&#x27;PetalLengthCm&#x27;] &gt; 4.5)]
+
+print(f&quot;Jumlah data ditemukan: {len(filter_versicolor_long)}&quot;)
+print(filter_versicolor_long)
+</pre>
+<div class="cell-label">Out [26]:</div>
+<pre class="output-block">Jumlah data ditemukan: 14
+    Id  SepalLengthCm  ...  PetalWidthCm          Species
+50  51            7.0  ...           1.4  Iris-versicolor
+52  53            6.9  ...           1.5  Iris-versicolor
+54  55            6.5  ...           1.5  Iris-versicolor
+56  57            6.3  ...           1.6  Iris-versicolor
+58  59            6.6  ...           1.3  Iris-versicolor
+63  64            6.1  ...           1.4  Iris-versicolor
+70  71            5.9  ...           1.8  Iris-versicolor
+72  73            6.3  ...           1.5  Iris-versicolor
+73  74            6.1  ...           1.2  Iris-versicolor
+76  77            6.8  ...           1.4  Iris-versicolor
+77  78            6.7  ...           1.7  Iris-versicolor
+83  84            6.0  ...           1.6  Iris-versicolor
+86  87            6.7  ...           1.5  Iris-versicolor
+91  92            6.1  ...           1.4  Iris-versicolor
+
+[14 rows x 6 columns]
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [27]:</div>
+<pre class="code-block"># 2. Buat kolom baru TotalLength yang merupakan jumlah dari keempat fitur numerik
+if &#x27;df&#x27; not in globals():
+    df = pd.read_csv(&#x27;iris.csv&#x27;)
+
+fitur_numerik = [&#x27;SepalLengthCm&#x27;, &#x27;SepalWidthCm&#x27;, &#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;]
+df[&#x27;TotalLength&#x27;] = df[fitur_numerik].sum(axis=1)
+
+print(&quot;DataFrame dengan kolom baru &#x27;TotalLength&#x27;:&quot;)
+print(df[[&#x27;Id&#x27;, &#x27;Species&#x27;, &#x27;SepalLengthCm&#x27;, &#x27;SepalWidthCm&#x27;, &#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;, &#x27;TotalLength&#x27;]].head())
+</pre>
+<div class="cell-label">Out [27]:</div>
+<pre class="output-block">DataFrame dengan kolom baru &#x27;TotalLength&#x27;:
+   Id      Species  ...  PetalWidthCm  TotalLength
+0   1  Iris-setosa  ...           0.2         10.2
+1   2  Iris-setosa  ...           0.2          9.5
+2   3  Iris-setosa  ...           0.2          9.4
+3   4  Iris-setosa  ...           0.2          9.4
+4   5  Iris-setosa  ...           0.2         10.2
+
+[5 rows x 7 columns]
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [28]:</div>
+<pre class="code-block"># 3. Hitung rata-rata TotalLength per spesies menggunakan groupby
+if &#x27;df&#x27; not in globals():
+    df = pd.read_csv(&#x27;iris.csv&#x27;)
+if &#x27;TotalLength&#x27; not in df.columns:
+    fitur_numerik = [&#x27;SepalLengthCm&#x27;, &#x27;SepalWidthCm&#x27;, &#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;]
+    df[&#x27;TotalLength&#x27;] = df[fitur_numerik].sum(axis=1)
+
+avg_total_length = df.groupby(&#x27;Species&#x27;)[&#x27;TotalLength&#x27;].mean()
+print(&quot;Rata-rata TotalLength per spesies:&quot;)
+print(avg_total_length)
+</pre>
+<div class="cell-label">Out [28]:</div>
+<pre class="output-block">Rata-rata TotalLength per spesies:
+Species
+Iris-setosa        10.142
+Iris-versicolor    14.292
+Iris-virginica     17.140
+Name: TotalLength, dtype: float64
+</pre>
+</div>
+<div class="cell-container">
+<div class="cell-label">In [29]:</div>
+<pre class="code-block"># 4. Urutkan DataFrame berdasarkan PetalWidthCm secara menurun, lalu tampilkan 5 baris teratas
+if &#x27;df&#x27; not in globals():
+    df = pd.read_csv(&#x27;iris.csv&#x27;)
+if &#x27;TotalLength&#x27; not in df.columns:
+    fitur_numerik = [&#x27;SepalLengthCm&#x27;, &#x27;SepalWidthCm&#x27;, &#x27;PetalLengthCm&#x27;, &#x27;PetalWidthCm&#x27;]
+    df[&#x27;TotalLength&#x27;] = df[fitur_numerik].sum(axis=1)
+
+df_sorted = df.sort_values(by=&#x27;PetalWidthCm&#x27;, ascending=False)
+
+print(&quot;5 Baris Teratas Diurutkan Berdasarkan PetalWidthCm (Menurun):&quot;)
+print(df_sorted[[&#x27;Id&#x27;, &#x27;Species&#x27;, &#x27;PetalWidthCm&#x27;, &#x27;PetalLengthCm&#x27;, &#x27;TotalLength&#x27;]].head(5))
+</pre>
+<div class="cell-label">Out [29]:</div>
+<pre class="output-block">5 Baris Teratas Diurutkan Berdasarkan PetalWidthCm (Menurun):
+      Id         Species  PetalWidthCm  PetalLengthCm  TotalLength
+144  145  Iris-virginica           2.5            5.7         18.2
+109  110  Iris-virginica           2.5            6.1         19.4
+100  101  Iris-virginica           2.5            6.0         18.1
+114  115  Iris-virginica           2.4            5.1         16.1
+136  137  Iris-virginica           2.4            5.6         17.7
+</pre>
+</div>
+
+<div class="footer">
+    Dicetak otomatis dari Jupyter Notebook Praktikum 1 — Data Science &copy; Universitas Muhammadiyah Cirebon
+</div>
+</body>
+</html>
